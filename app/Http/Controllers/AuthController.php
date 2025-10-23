@@ -9,19 +9,19 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    // Tampilkan halaman login
+    // login
     public function showLogin()
     {
         return view('auth.login'); // resources/views/auth/login.blade.php
     }
 
-    // Tampilkan halaman register
+    // register
     public function showRegister()
     {
         return view('auth.register'); // resources/views/auth/register.blade.php
     }
 
-    // Proses registrasi user baru
+    // registrasi user baru
     public function register(Request $request)
     {
         $request->validate([
@@ -37,13 +37,12 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        // Login otomatis setelah register
         Auth::login($user);
 
         return redirect('/dashboard')->with('success', 'Registration successful!');
     }
 
-    // Proses login user
+    // login user
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -61,7 +60,7 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    // Halaman dashboard (hanya bisa diakses kalau login)
+    // dashboard 
     public function dashboard()
     {
         $tasks = \App\Models\Task::with('category', 'creator')->get();

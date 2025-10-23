@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
+<div class="container font-mono">
     <h2>Edit Category</h2>
     <form action="{{ route('categories.update', $category->id) }}" method="POST">
         @csrf
-        @method('PUT') {{-- ✅ wajib supaya Laravel kenal PUT --}}
+        @method('PUT')
         <div class="mb-3">
             <label>Name</label>
             <input type="text" name="name" value="{{ old('name', $category->name) }}" class="form-control" required>
