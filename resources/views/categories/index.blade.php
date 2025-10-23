@@ -3,7 +3,7 @@
 @section('title', 'Category Management')
 
 @section('content')
-<div class="container mx-auto mt-8">
+<div class="container mx-auto mt-8 font-mono">
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-3xl font-bold text-gray-800">Category List</h1>
         <a href="{{ route('categories.create') }}"
@@ -35,13 +35,14 @@
                         <td class="px-4 py-2 font-medium text-gray-800">{{ $category->name }}</td>
                         <td class="px-4 py-2 text-gray-600">{{ $category->description }}</td>
                         <td class="px-4 py-2 text-center whitespace-nowrap">
-                            {{-- Tombol Edit --}}
+
+                            <!-- edit -->
                             <a href="{{ route('categories.edit', $category->id) }}" 
                             class="bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-semibold px-3 py-1 rounded-md mr-2">
                                 Edit
                             </a>
                             
-                            {{-- Tombol Delete --}}
+                            <!-- delete -->
                             <form action="{{ route('categories.destroy', $category->id) }}" method="POST" class="inline">
                                 @csrf
                                 @method('DELETE')
@@ -52,7 +53,7 @@
                                 </button>
                             </form>
 
-                            
+
                         </td>
                     </tr>
                 @empty

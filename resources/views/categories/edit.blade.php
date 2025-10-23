@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
+<div class="container font-mono">
     <h2>Edit Category</h2>
     <form action="{{ route('categories.update', $category->id) }}" method="POST">
         @csrf

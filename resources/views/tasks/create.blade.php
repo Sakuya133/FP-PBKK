@@ -3,10 +3,10 @@
 @section('title', 'Create New Task')
 
 @section('content')
-<div class="container mx-auto mt-8 max-w-2xl">
+<div class="container mx-auto mt-8 max-w-2xl font-mono">
     <h1 class="text-3xl font-bold mb-6 text-gray-800">Create New Task</h1>
 
-    <!-- Tampilkan Error Validasi -->
+    <!-- Error Validation -->
     @if ($errors->any())
         <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4" role="alert">
             <strong class="font-bold">Whoops!</strong> There were some problems with your input.

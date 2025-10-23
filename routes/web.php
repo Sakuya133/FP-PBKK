@@ -5,9 +5,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\CategoryController;
 
-// ----------------------------------------------------------------------
-// GUEST ROUTES (Hanya untuk pengguna BELUM login)
-// ----------------------------------------------------------------------
 Route::middleware('guest')->group(function () {
     // Login
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -18,13 +15,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 
-
-// ----------------------------------------------------------------------
-// AUTHENTICATED ROUTES
-// ----------------------------------------------------------------------
 Route::middleware('auth')->group(function () {
-    
-    // Root & Dashboard
+    // Dashboard
     Route::get('/', function () {
         return redirect()->route('dashboard');
     })->name('home'); 
@@ -33,11 +25,6 @@ Route::middleware('auth')->group(function () {
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-    // Task & Category Management (Resource Routes)
-    // Ini otomatis membuat 7 rute CRUD untuk tasks
     Route::resource('tasks', TaskController::class);
-    
-    // Ini otomatis membuat 7 rute CRUD untuk categories
     Route::resource('categories', CategoryController::class);
 });

@@ -4,19 +4,19 @@
 
 @section('content')
     <div class="flex justify-between items-center mb-6">
-        <h1 class="text-3xl font-bold text-gray-800">Dashboard</h1>
-        <input type="text" placeholder="Search task..." class="border rounded-lg px-3 py-2 w-1/3">
+        <h1 class="text-3xl font-bold text-gray-800 font-mono">Dashboard</h1>
+        <input type="text" placeholder="Search task..." class="border rounded-lg px-3 py-2 w-1/3 font-mono">
     </div>
 
     <div class="flex gap-3 mb-4">
 
-        <select class="border rounded-lg px-3 py-2">
+        <select class="border rounded-lg px-3 py-2 font-mono">
             <option>All Status</option>
             <option>Todo</option>
             <option>In Progress</option>
             <option>Done</option>
         </select>
-        <select class="border rounded-lg px-3 py-2">
+        <select class="border rounded-lg px-3 py-2 font-mono">
             <option>All Priority</option>
             <option>Low</option>
             <option>Medium</option>
@@ -28,7 +28,7 @@
           </a>
     </div>
 
-    <div class="bg-white rounded-lg shadow overflow-x-auto">
+    <div class="bg-white rounded-lg shadow overflow-x-auto font-mono">
         <table class="min-w-full table-auto border-collapse">
             <thead class="bg-gray-400 text-white">
                 <tr>
